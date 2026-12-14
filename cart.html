@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electro</title>
+    <style>
+        * {
+            margin: 0px;
+            padding: 0px;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            background-color: #F5F8FF;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            background-color: #071A45;
+            align-items: center;
+            padding: 5px;
+
+        }
+
+        .navbar div h2 {
+            color: white;
+            padding-left: 30px;
+
+        }
+
+        .navbar div h2 span {
+            color: skyblue;
+            font-size: 40px;
+        }
+
+        .navbar ul {
+            display: flex;
+            gap: 45px;
+            list-style: none;
+
+        }
+
+        .navbar ul li a {
+            text-decoration: none;
+            color: #1E6BFF;
+            font-weight: bold;
+        }
+
+        .navbar ul li a:hover {
+            text-decoration: underline;
+            color: #F5F8FF;
+        }
+
+        .navbar button {
+            padding: 5px 20px;
+            background-color: #0647C8;
+            border: none;
+            border-radius: 5px;
+            margin-right: 30px;
+
+        }
+
+        .navbar button a {
+            text-decoration: none;
+            color: #F5F8FF;
+
+        }
+
+
+
+        footer {
+            background-color: #071A45;
+            color: #FFFFFF;
+            margin-top: 50px;
+        }
+
+        .footer-container {
+            width: 80%;
+            margin: auto;
+            padding: 50px 0 20px;
+        }
+
+        .ftop {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr;
+            gap: 20px;
+        }
+
+        .fbrand h3 {
+            font-size: 25px;
+            margin-bottom: 15px;
+            color: #FFFFFF;
+        }
+
+        .fbrand h3 span {
+            color: #1E6BFF;
+        }
+
+        .fbrand p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #B8D4FF;
+        }
+
+        .fnav h3,
+        .newsletter h3 {
+            font-size: 17px;
+            margin-bottom: 15px;
+            color: #FFFFFF;
+        }
+
+        .fnav ul {
+            list-style: none;
+        }
+
+        .fnav ul li {
+            margin-bottom: 12px;
+        }
+
+        .fnav ul li a {
+            text-decoration: none;
+            color: #B8D4FF;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .fnav ul li a:hover {
+            color: #1E6BFF;
+            padding-left: 5px;
+        }
+
+        .newsletter p {
+            font-size: 14px;
+            line-height: 1.5;
+            color: #B8D4FF;
+            margin-bottom: 15px;
+        }
+
+        .newsletter form {
+            display: grid;
+            grid-template-columns: auto auto;
+            gap: 10px;
+        }
+
+        .newsletter input {
+            padding: 10px;
+            border: 1px solid #B8D4FF;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .newsletter button {
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background-color: #0647C8;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .newsletter button:hover {
+            background-color: #1E6BFF;
+        }
+
+        .fbuttom {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            align-items: center;
+            border-top: 1px solid #526A91;
+            padding-top: 20px;
+            margin-top: 30px;
+        }
+
+        .fbuttom p {
+            font-size: 13px;
+            color: #B8D4FF;
+        }
+
+        .social ul {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            justify-content: center;
+            list-style: none;
+        }
+
+        .social ul li img {
+            width: 25px;
+            height: 25px;
+            filter: invert(1);
+            transition: 0.3s;
+        }
+
+        .social ul li img:hover {
+            transform: translateY(-5px) scale(1.5);
+        }
+
+        .policy ul {
+            display: grid;
+            grid-template-columns: auto auto;
+            justify-content: end;
+            gap: 15px;
+            list-style: none;
+        }
+
+        .policy ul li a {
+            text-decoration: none;
+            color: #B8D4FF;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .policy ul li a:hover {
+            color: #1E6BFF;
+        }
+
+
+        .hero {
+            height: 450px;
+            background: linear-gradient(rgba(7, 26, 69, 0.7), rgba(7, 26, 69, 0.7)),
+                url("https://hips.hearstapps.com/hmg-prod/images/tv-1634162597.png?utm_source=chatgpt.com") center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            padding: 50px;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 550px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .hero h2 {
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .head {
+            margin-top: 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.67);
+        }
+
+        .head h3 {
+            color: #0647C8;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .head p {
+            color: #071A45;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .f1 {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+
+        }
+
+        .product {
+            background-color: white;
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            box-shadow: 0 5px 15px rgba(7, 26, 69, 0.1);
+            transition: 0.3s;
+        }
+
+        .product:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(7, 26, 69, 0.15);
+        }
+
+        .product img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            background-color: #F5F8FF;
+            border-radius: 8px;
+        }
+
+        .items {
+            flex: 1;
+        }
+
+        .items h3 {
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .items p {
+            color: #64748B;
+            margin-bottom: 6px;
+        }
+
+        .quantity {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid #B8D4FF;
+            padding: 7px 12px;
+            border-radius: 6px;
+        }
+
+        .quantity button {
+            border: none;
+            background: none;
+            color: #1E6BFF;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .quantity span {
+            font-size: 16px;
+        }
+
+        .remove {
+            color: #E53935;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .remove:hover {
+            text-decoration: underline;
+        }
+
+        .summary {
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(7, 26, 69, 0.12);
+        }
+
+        .summary h3 {
+            font-size: 22px;
+            margin-bottom: 25px;
+        }
+
+        .sum {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            color: #64748B;
+        }
+
+        .cuppon {
+            display: flex;
+            gap: 10px;
+            margin: 25px 0;
+        }
+
+        .cuppon input {
+            width: 70%;
+            padding: 12px;
+            border: 1px solid #B8D4FF;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        .cuppon button {
+            width: 30%;
+            padding: 10px 15px;
+            background-color: #B8D4FF;
+            color: #071A45;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .total {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #DCE6F5;
+            padding-top: 20px;
+            margin-bottom: 25px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .total span:last-child {
+            color: #1E6BFF;
+        }
+
+        .submit {
+            width: 100%;
+            padding: 14px;
+            background-color: #1E6BFF;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit:hover {
+            background-color: #071A45;
+            transform: translateY(-3px);
+        }
+
+        .continue {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #1E6BFF;
+            text-decoration: none;
+        }
+
+        .continue:hover {
+            text-decoration: underline;
+        }
+    </style>
+
+
+
+</head>
+
+<body>
+    <nav class="navbar">
+        <div>
+            <h2><span>E</span>lectroMart</h2>
+        </div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="cart.html">Cart</a></li>
+        </ul>
+        <button class="login"><a href="login.html">Login</a></button>
+    </nav>
+
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>YOUR CART</h1>
+            <h2>Review your selected items</h2>
+        </div>
+    </section>
+
+    <div class="head">
+        <h3>Shopping Card</h3>
+        <p>This are the items in your cart</p>
+    </div>
+    <div class="container">
+
+        <div class="f1">
+
+            <article class="product">
+                <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&utm_source=chatgpt.com" alt="">
+                <div class="items">
+                    <h3>Laptop</h3>
+                    <p>white color</p>
+                    <p>₹39999</p>
+                </div>
+                <div class="quantity">
+                    <button>-</button>
+                    <span>1</span>
+                    <button>+</button>
+                </div>
+                <a href="" class="remove">remove</a>
+            </article>
+
+            <article class="product">
+                <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&utm_source=chatgpt.com" alt="">
+                <div class="items">
+                    <h3>Laptop</h3>
+                    <p>white color</p>
+                    <p>₹39999</p>
+                </div>
+                <div class="quantity">
+                    <button>-</button>
+                    <span>1</span>
+                    <button>+</button>
+                </div>
+
+                <a href="" class="remove">remove</a>
+            </article>
+
+            <article class="product">
+                <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&utm_source=chatgpt.com" alt="">
+                <div class="items">
+                    <h3>Laptop</h3>
+                    <p>white color</p>
+                    <p>₹39999</p>
+                </div>
+                <div class="quantity">
+                    <button>-</button>
+                    <span>1</span>
+                    <button>+</button>
+                </div>
+                <a href="" class="remove">remove</a>
+            </article>
+        </div>
+
+        <aside class="summary">
+            <h3>Order Summary</h3>
+
+            <div class="sum">
+                <span>subtotal</span>
+                <span>₹39999</span>
+            </div>
+
+            <div class="sum">
+                <span>Shipping</span>
+                <span>₹399</span>
+            </div>
+
+            <div class="sum">
+                <span>Discount</span>
+                <span>₹500</span>
+            </div>
+
+            <div class="cuppon">
+                <input type="text" placeholder=" Enter Cuppon ">
+                <button>Apply</button>
+            </div>
+
+            <div class="total">
+                <span>Total</span>
+                <span>₹50000</span>
+            </div>
+
+            <button class="submit">CheckOut</button>
+
+            <a href="" class="continue"> Continue Shopping</a>
+
+
+        </aside>
+
+    </div>
+
+
+
+    <footer>
+        <div class="footer-container">
+
+            <div class="ftop">
+
+                <div class="fbrand">
+                    <h3><span>E</span>lectroMart</h3>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Soluta dolorum at optio. Eligendi,
+                        reiciendis voluptate!</p>
+                </div>
+
+                <div class="fnav">
+                    <h3>Navigation</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="cart.html">Cart</a></li>
+                    </ul>
+                </div>
+
+                <div class="fnav">
+                    <h3>Customer Supports</h3>
+                    <ul>
+                        <li><a href="">FAQ</a></li>
+                        <li><a href="">Shipping</a></li>
+                        <li><a href="">Warranty</a></li>
+                        <li><a href="">Returns</a></li>
+                    </ul>
+                </div>
+
+                <div class="fnav">
+                    <h3>Shopping</h3>
+                    <ul>
+                        <li><a href="">My Account</a></li>
+                        <li><a href="">Order History</a></li>
+                        <li><a href="">Wish List</a></li>
+                        <li><a href="">Order Tracking</a></li>
+                    </ul>
+                </div>
+
+                <div class="newsletter">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter to get the latest updates.</p>
+                    <form action="">
+                        <input type="email" placeholder="Enter your email">
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="fbuttom">
+                <p>&copy; 2024 ElectroMart. All rights reserved.</p>
+
+                <div class="social">
+                    <ul>
+                        <li><a href=""><img src="https://img.icons8.com/ios-filled/50/000000/facebook-new.png" /></a>
+                        </li>
+                        <li><a href=""><img src="https://img.icons8.com/ios-filled/50/000000/twitter.png" /></a></li>
+                        <li><a href=""><img src="https://img.icons8.com/ios-filled/50/000000/instagram-new.png" /></a>
+                        </li>
+
+                        <li><a href=""><img src="https://img.icons8.com/ios-filled/50/000000/youtube-play.png" /></a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="policy">
+                    <ul>
+                        <li><a href="">Privacy Policy</a></li>
+                        <li><a href="">Terms of Service</a></li>
+                    </ul>
+                </div>
+
+
+            </div>
+
+        </div>
+    </footer>
+
+
+
+</body>
+
+</html>

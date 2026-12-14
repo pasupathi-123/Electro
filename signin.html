@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sign-up</title>
+</head>
+    
+    <style>
+           * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Georgia, 'Times New Roman', Times, serif;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #F5F8FF;
+        overflow: hidden;
+    }
+
+    .main {
+        width: 350px;
+        background-color: #FFFFFF;
+        color: #071A45;
+        padding: 30px 40px;
+        border-radius: 20px;
+        box-shadow: 0 5px 25px rgba(7, 26, 69, 0.15);
+        border: 1px solid #DCEBFF;
+        z-index: 1;
+        animation: cardappear 1s ease;
+    }
+
+    @keyframes cardappear {
+        from {
+            opacity: 0;
+            transform: translateY(500px) scale(0.9);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    .main h1 {
+        text-align: center;
+        margin-bottom: 15px;
+        color: #071A45;
+    }
+
+    .main p {
+        text-align: center;
+        margin-bottom: 25px;
+        font-size: 15px;
+        color: #526A91;
+    }
+
+    .data {
+        margin-bottom: 15px;
+    }
+
+    .data label {
+        display: block;
+        margin-bottom: 5px;
+        font-size: 15px;
+        color: #071A45;
+    }
+
+    .data input {
+        width: 100%;
+        padding: 11px;
+        border: 1px solid #B8D4FF;
+        border-radius: 8px;
+        background-color: #F5F8FF;
+        color: #071A45;
+        font-size: 14px;
+        outline: none;
+    }
+
+    .data input:focus {
+        border-color: #1E6BFF;
+    }
+
+    .data input::placeholder {
+        color: #526A91;
+    }
+
+    .select {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .select a {
+        text-decoration: none;
+        color: #0647C8;
+    }
+
+    button {
+        width: 100%;
+        padding: 11px;
+        margin-top: 15px;
+        margin-bottom: 15px;
+        border: none;
+        border-radius: 8px;
+        transition: 0.3s;
+        cursor: pointer;
+        background-color: #0647C8;
+        color: white;
+        font-weight: bold;
+    }
+
+    button:hover {
+        background-color: #1E6BFF;
+        transform: translateY(-2px);
+    }
+
+    .reg {
+        text-align: center;
+        font-size: 13px;
+    }
+
+    .reg a {
+        text-decoration: none;
+        color: #0647C8;
+    }
+
+    </style>
+</head>
+<body>
+
+    <div class="main">
+        <form action="index.html">
+
+            <h1>sign-up Form</h1>
+            <p>please create your account</p>
+
+            
+            <div class="data">
+                <label for="name" >Name</label>
+                <input type="name"  id="name" placeholder="Enter your Name" required>
+            </div>
+            
+            
+            <div class="data">
+                <label for="phone" >Phone Number</label>
+                <input type="tel"  id="phone" placeholder="Enter your Phone Number" required>
+            </div>
+
+            <div class="data">
+                <label for="email" >Email</label>
+                <input type="email"  id="email" placeholder="Enter your Email" required>
+            </div>
+            
+            <div class="data">
+                <label for="password" > Password</label>
+                <input type="password"  id="password" placeholder="Enter the password" required>
+            </div>
+
+            <div class="data">
+                <label for="confirm-password" >Confirm Password</label>
+                <input type="password"  id="confirm-password" placeholder="Confirm your password" required>
+            </div>
+
+
+            <button type="submit">Sign Up</button>
+
+        </form>
+
+        <div class="reg">
+            Already have an Account
+            <a href="login.html">Login</a>
+        </div>
+
+
+
+</body>
+</html>

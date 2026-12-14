@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Georgia, 'Times New Roman', Times, serif;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #F5F8FF;
+        overflow: hidden;
+    }
+
+    .main {
+        width: 350px;
+        background-color: #FFFFFF;
+        color: #071A45;
+        padding: 30px 40px;
+        border-radius: 20px;
+        box-shadow: 0 5px 25px rgba(7, 26, 69, 0.15);
+        border: 1px solid #DCEBFF;
+        z-index: 1;
+        animation: cardappear 1s ease;
+    }
+
+    @keyframes cardappear {
+        from {
+            opacity: 0;
+            transform: translateY(500px) scale(0.9);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    .main h1 {
+        text-align: center;
+        margin-bottom: 15px;
+        color: #071A45;
+    }
+
+    .main p {
+        text-align: center;
+        margin-bottom: 25px;
+        font-size: 15px;
+        color: #526A91;
+    }
+
+    .data {
+        margin-bottom: 15px;
+    }
+
+    .data label {
+        display: block;
+        margin-bottom: 5px;
+        font-size: 15px;
+        color: #071A45;
+    }
+
+    .data input {
+        width: 100%;
+        padding: 11px;
+        border: 1px solid #B8D4FF;
+        border-radius: 8px;
+        background-color: #F5F8FF;
+        color: #071A45;
+        font-size: 14px;
+        outline: none;
+    }
+
+    .data input:focus {
+        border-color: #1E6BFF;
+    }
+
+    .data input::placeholder {
+        color: #526A91;
+    }
+
+    .select {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .select a {
+        text-decoration: none;
+        color: #0647C8;
+    }
+
+    button {
+        width: 100%;
+        padding: 11px;
+        margin-top: 15px;
+        margin-bottom: 15px;
+        border: none;
+        border-radius: 8px;
+        transition: 0.3s;
+        cursor: pointer;
+        background-color: #0647C8;
+        color: white;
+        font-weight: bold;
+    }
+
+    button:hover {
+        background-color: #1E6BFF;
+        transform: translateY(-2px);
+    }
+
+    .reg {
+        text-align: center;
+        font-size: 13px;
+    }
+
+    .reg a {
+        text-decoration: none;
+        color: #0647C8;
+    }
+</style>
+
+<body>
+
+
+    <form action="index.html">
+
+        <div class="main">
+
+
+            <h1>Login Form</h1>
+            <p>please login your account</p>
+
+            <div class="data">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="Enter your Email" required>
+            </div>
+
+            <div class="data">
+                <label for="email">Password</label>
+                <input type="password" id="password" placeholder="Enter the password" required>
+            </div>
+
+            <div class="select">
+                <div class="remember">
+                    <input type="checkbox" id="remember">
+                    <label for="rem">Remember me</label>
+                </div>
+                <a href="#">forgot password</a>
+            </div>
+
+            <button type="submit">Login</button>
+
+    </form>
+
+    <div class="reg">
+        Don't have an Account
+        <a href="signin.html">Register</a>
+    </div>
+
+    </div>
+
+</body>
+
+</html>
